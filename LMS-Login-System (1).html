@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LMS - Learning Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1a1f3a 100%);
+            color: #f1f5f9;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 400px;
+            padding: 20px;
+        }
+
+        .card {
+            background: rgba(30, 41, 59, 0.9);
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 700;
+            color: #06b6d4;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #cbd5e1;
+            text-transform: uppercase;
+        }
+
+        input {
+            width: 100%;
+            padding: 11px 12px;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid #334155;
+            border-radius: 6px;
+            color: #f1f5f9;
+            font-size: 14px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #06b6d4;
+            background: rgba(15, 23, 42, 0.9);
+        }
+
+        button {
+            width: 100%;
+            padding: 11px;
+            background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+            border: none;
+            border-radius: 6px;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        .alert {
+            padding: 10px 12px;
+            border-radius: 6px;
+            margin-bottom: 16px;
+            font-size: 13px;
+        }
+
+        .alert.error {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid #ef4444;
+            color: #fca5a5;
+        }
+
+        .alert.success {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid #10b981;
+            color: #6ee7b7;
+        }
+
+        .toggle-text {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 13px;
+            color: #cbd5e1;
+        }
+
+        .toggle-text a {
+            color: #06b6d4;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .dashboard-view {
+            display: none;
+        }
+
+        .dashboard-view.show {
+            display: block;
+        }
+
+        .dashboard-header {
+            text-align: center;
+            margin-bottom: 24px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #334155;
+        }
+
+        .user-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0 auto 12px;
+        }
+
+        .user-name {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .user-email {
+            font-size: 12px;
+            color: #cbd5e1;
+        }
+
+        .info-box {
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid #334155;
+            border-radius: 6px;
+            padding: 12px;
+            margin-bottom: 12px;
+            font-size: 13px;
+        }
+
+        .info-label {
+            color: #cbd5e1;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .info-value {
+            color: #06b6d4;
+            font-weight: 600;
+        }
+
+        button.logout-btn {
+            margin-top: 20px;
+            background: #ef4444;
+        }
+
+        button.logout-btn:hover {
+            background: #dc2626;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <!-- LOGIN FORM -->
+            <div id="loginView" class="login-view">
+                <div class="header">
+                    <div class="logo">LMS</div>
+                    <div class="subtitle">Learning Management System</div>
+                </div>
+
+                <div id="loginAlert"></div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="loginEmail" placeholder="your@email.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" placeholder="••••••••" required>
+                </div>
+
+                <button onclick="handleLogin()">Sign In</button>
+
+                <div class="toggle-text">
+                    Don't have an account? <a onclick="switchToSignup()">Create one</a>
+                </div>
+            </div>
+
+            <!-- SIGNUP FORM -->
+            <div id="signupView" class="login-view hidden">
+                <div class="header">
+                    <div class="logo">LMS</div>
+                    <div class="subtitle">Create Account</div>
+                </div>
+
+                <div id="signupAlert"></div>
+
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="signupName" placeholder="John Doe" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="signupEmail" placeholder="your@email.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="signupPassword" placeholder="••••••••" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Confirm Password</label>
+                    <input type="password" id="signupConfirm" placeholder="••••••••" required>
+                </div>
+
+                <button onclick="handleSignup()">Create Account</button>
+
+                <div class="toggle-text">
+                    Already have an account? <a onclick="switchToLogin()">Sign in</a>
+                </div>
+            </div>
+
+            <!-- DASHBOARD -->
+            <div id="dashboardView" class="dashboard-view">
+                <div class="dashboard-header">
+                    <div class="user-avatar" id="userAvatar">J</div>
+                    <div class="user-name" id="userName">User Name</div>
+                    <div class="user-email" id="userEmail">user@email.com</div>
+                </div>
+
+                <div class="info-box">
+                    <div class="info-label">Account Status</div>
+                    <div class="info-value">✓ Active</div>
+                </div>
+
+                <div class="info-box">
+                    <div class="info-label">Member Since</div>
+                    <div class="info-value" id="joinDate">-</div>
+                </div>
+
+                <div class="info-box">
+                    <div class="info-label">Last Login</div>
+                    <div class="info-value" id="lastLogin">Just now</div>
+                </div>
+
+                <button class="logout-btn" onclick="handleLogout()">Sign Out</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Check if user is logged in on page load
+        window.onload = function() {
+            const currentUser = localStorage.getItem('currentUser');
+            if (currentUser) {
+                showDashboard(JSON.parse(currentUser));
+            }
+        };
+
+        // Switch to Login
+        function switchToLogin() {
+            document.getElementById('loginView').classList.remove('hidden');
+            document.getElementById('signupView').classList.add('hidden');
+            document.getElementById('dashboardView').classList.remove('show');
+            document.getElementById('loginAlert').innerHTML = '';
+            document.getElementById('signupAlert').innerHTML = '';
+        }
+
+        // Switch to Signup
+        function switchToSignup() {
+            document.getElementById('loginView').classList.add('hidden');
+            document.getElementById('signupView').classList.remove('hidden');
+            document.getElementById('dashboardView').classList.remove('show');
+            document.getElementById('loginAlert').innerHTML = '';
+            document.getElementById('signupAlert').innerHTML = '';
+        }
+
+        // Handle Login
+        function handleLogin() {
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            const alertDiv = document.getElementById('loginAlert');
+
+            if (!email || !password) {
+                showAlert(alertDiv, 'Please fill in all fields', 'error');
+                return;
+            }
+
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            const user = users.find(u => u.email === email && u.password === password);
+
+            if (user) {
+                user.lastLogin = new Date().toLocaleDateString();
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                
+                // Update users list with latest login
+                const userIndex = users.findIndex(u => u.email === email);
+                users[userIndex] = user;
+                localStorage.setItem('users', JSON.stringify(users));
+
+                showAlert(alertDiv, 'Login successful!', 'success');
+                setTimeout(() => showDashboard(user), 600);
+            } else {
+                showAlert(alertDiv, 'Invalid email or password', 'error');
+            }
+        }
+
+        // Handle Signup
+        function handleSignup() {
+            const name = document.getElementById('signupName').value.trim();
+            const email = document.getElementById('signupEmail').value.trim();
+            const password = document.getElementById('signupPassword').value;
+            const confirm = document.getElementById('signupConfirm').value;
+            const alertDiv = document.getElementById('signupAlert');
+
+            if (!name || !email || !password || !confirm) {
+                showAlert(alertDiv, 'Please fill in all fields', 'error');
+                return;
+            }
+
+            if (password.length < 6) {
+                showAlert(alertDiv, 'Password must be at least 6 characters', 'error');
+                return;
+            }
+
+            if (password !== confirm) {
+                showAlert(alertDiv, 'Passwords do not match', 'error');
+                return;
+            }
+
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+
+            if (users.some(u => u.email === email)) {
+                showAlert(alertDiv, 'Email already registered', 'error');
+                return;
+            }
+
+            const newUser = {
+                id: Date.now(),
+                name: name,
+                email: email,
+                password: password,
+                joinDate: new Date().toLocaleDateString(),
+                lastLogin: new Date().toLocaleDateString()
+            };
+
+            users.push(newUser);
+            localStorage.setItem('users', JSON.stringify(users));
+            localStorage.setItem('currentUser', JSON.stringify(newUser));
+
+            showAlert(alertDiv, 'Account created successfully!', 'success');
+            setTimeout(() => showDashboard(newUser), 600);
+        }
+
+        // Show Dashboard
+        function showDashboard(user) {
+            document.getElementById('loginView').classList.add('hidden');
+            document.getElementById('signupView').classList.add('hidden');
+            document.getElementById('dashboardView').classList.add('show');
+
+            document.getElementById('userAvatar').textContent = user.name.charAt(0).toUpperCase();
+            document.getElementById('userName').textContent = user.name;
+            document.getElementById('userEmail').textContent = user.email;
+            document.getElementById('joinDate').textContent = user.joinDate;
+            document.getElementById('lastLogin').textContent = user.lastLogin;
+        }
+
+        // Handle Logout
+        function handleLogout() {
+            localStorage.removeItem('currentUser');
+            
+            document.getElementById('loginEmail').value = '';
+            document.getElementById('loginPassword').value = '';
+            document.getElementById('signupName').value = '';
+            document.getElementById('signupEmail').value = '';
+            document.getElementById('signupPassword').value = '';
+            document.getElementById('signupConfirm').value = '';
+            
+            switchToLogin();
+        }
+
+        // Show Alert
+        function showAlert(element, message, type) {
+            element.innerHTML = `<div class="alert ${type}">${message}</div>`;
+        }
+    </script>
+</body>
+</html>
